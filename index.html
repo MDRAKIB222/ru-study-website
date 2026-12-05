@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>RU Study — রাজশাহী বিশ্ববিদ্যালয় A Unit প্রস্তুতি</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f3; --surface:#ffffff; --surface2:#edf1ec; --ink:#182420; --ink2:#4c5a52;
+    --line:#d9e0d8; --accent:#14663f; --accent-ink:#ffffff; --accent-soft:#e2f0e6;
+    --good:#177245; --good-bg:#e3f3e8; --bad:#b3352b; --bad-bg:#fbe9e6;
+    --warn:#9a6a00; --warn-bg:#fdf3d7; --chip:#e8ede8;
+    --shadow:0 1px 3px rgba(20,40,28,.08),0 4px 14px rgba(20,40,28,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1411; --surface:#1a211c; --surface2:#232c25; --ink:#e8efe9; --ink2:#a7b5ab;
+      --line:#2e3a30; --accent:#3fae72; --accent-ink:#0c1710; --accent-soft:#1d2f24;
+      --good:#5cc98a; --good-bg:#173325; --bad:#f08a80; --bad-bg:#3a1e1a;
+      --warn:#e8c268; --warn-bg:#33290f; --chip:#263028;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.55;font-variant-numeric:tabular-nums}
+  button,[role="button"],select,input,summary{min-height:44px}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px 56px}
+
+  header.top{padding:22px 0 6px}
+  h1{font-family:"Noto Serif Bengali",serif;font-size:27px;line-height:1.25;margin:0 0 4px;font-weight:700}
+  .sub{color:var(--ink2);margin:0;font-size:15.5px}
+  .examline{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{background:var(--chip);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink2)}
+  .pill b{color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hind Siliguri",sans-serif;font-variant-numeric:tabular-nums}
+
+  .modes{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin:18px 0 20px}
+  .modes button{flex:1;border:0;background:transparent;border-radius:10px;font-size:17px;font-weight:600;color:var(--ink2);padding:10px 6px}
+  .modes button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+
+  /* ---------- LEARN ---------- */
+  .subj-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .subj-tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font-size:16px;font-weight:600;white-space:nowrap}
+  .subj-tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .subj-tabs .cnt{opacity:.85;font-weight:600;font-size:15.5px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hind Siliguri",sans-serif;font-variant-numeric:tabular-nums}
+  .cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+  .cat-tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;min-height:40px;white-space:nowrap}
+  .cat-tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .cat-tabs .cnt{opacity:.85;font-weight:600;font-size:15px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hind Siliguri",sans-serif;font-variant-numeric:tabular-nums}
+  .tag.mastered{background:var(--good-bg);color:var(--good);font-weight:700}
+  .tag.mistake{background:var(--bad-bg);color:var(--bad);font-weight:700}
+  .verdict.warn{color:var(--warn)}
+  .prog-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+  .prog-sum{color:var(--ink2);font-size:14.5px;margin:0}
+  .reset-btn{border:1px solid var(--line);background:transparent;color:var(--bad);border-radius:999px;
+    padding:5px 13px;font-size:13.5px;font-weight:600;min-height:36px}
+  .reset-btn.armed{background:var(--bad-bg);border-color:var(--bad)}
+  .filters{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+  .filters select,.filters input{flex:1;min-width:150px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink);border-radius:10px;padding:9px 12px;font-size:16px;font-family:inherit}
+  .toggle-row{display:flex;align-items:center;gap:10px;margin:8px 0 4px;color:var(--ink2);font-size:15px}
+  .toggle-row button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:600;min-height:38px}
+  .toggle-row button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .shownote{color:var(--ink2);font-size:14.5px;margin:6px 0 12px}
+  .opt[disabled]{opacity:1;cursor:default}
+  .loading-note{padding:38px 16px;text-align:center;color:var(--ink2);font-size:16.5px}
+  .spinner{width:34px;height:34px;margin:0 auto 12px;border-radius:50%;
+    border:3.5px solid var(--line);border-top-color:var(--accent);animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.spinner{animation:none}}
+  .more-wrap{margin:2px 0 10px}
+  .more-btn{width:100%;padding:13px;font-size:17px}
+  .more-sentinel{height:1px}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+    padding:16px 16px 14px;margin:0 0 14px}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .tag{background:var(--chip);color:var(--ink2);border-radius:6px;padding:2px 9px;font-size:13px;font-weight:500}
+  .tag.qno{background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .qtext{font-size:18.5px;font-weight:600;line-height:1.5;margin:0 0 12px;overflow-wrap:anywhere}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:10px;padding:11px 13px;font-size:16.5px;line-height:1.45}
+  .opt .ltr{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--surface2);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-top:1px}
+  .opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+  .opt.right{border-color:var(--good);background:var(--good-bg)}
+  .opt.right .ltr{background:var(--good);color:#fff}
+  .opt.wrongpick{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.wrongpick .ltr{background:var(--bad);color:#fff}
+  .card-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .btn{border-radius:10px;padding:10px 18px;font-size:16px;font-weight:600;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.ghost{color:var(--accent)}
+  .verdict{margin-top:10px;font-weight:600;font-size:15.5px}
+  .verdict.ok{color:var(--good)} .verdict.no{color:var(--bad)}
+  .expl{margin-top:12px;background:var(--warn-bg);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.6}
+  .expl .eh{font-weight:700;color:var(--warn);font-size:14px;letter-spacing:.02em;margin-bottom:4px}
+  .empty{padding:36px 16px;text-align:center;color:var(--ink2)}
+
+  /* ---------- MOCK ---------- */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 16px}
+  .panel h2{font-family:"Noto Serif Bengali",serif;font-size:21px;margin:0 0 6px}
+  .panel p{color:var(--ink2);margin:0 0 14px}
+  .lbl{font-weight:700;font-size:15px;margin:16px 0 8px}
+  .lbl:first-of-type{margin-top:4px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chips button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;
+    padding:10px 16px;font-size:16px;font-weight:600}
+  .chips button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .rulebox{background:var(--warn-bg);border-radius:10px;padding:12px 14px;margin:18px 0;font-size:15.5px;line-height:1.6}
+  .rulebox b{color:var(--warn)}
+  .bigbtn{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;
+    padding:14px;font-size:18px;font-weight:700;margin-top:6px}
+  .bigbtn:disabled{opacity:.45}
+  .skipbtn{width:100%;background:var(--surface);color:var(--bad);border:1.5px solid var(--bad);
+    border-radius:12px;padding:13px;font-size:17px;font-weight:700}
+  .nextbtn{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;
+    padding:13px;font-size:17px;font-weight:700}
+  .nextbtn:disabled{opacity:.45}
+
+  .testhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .timer{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;background:var(--surface);
+    border:1px solid var(--line);border-radius:10px;padding:7px 14px}
+  .timer.low{color:var(--bad);border-color:var(--bad)}
+  .prog{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+  .qcount{color:var(--ink2);font-weight:600;font-size:15px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hind Siliguri",sans-serif;font-variant-numeric:tabular-nums}
+  .testbtns{display:grid;gap:9px;margin-top:14px}
+
+  .score-big{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;font-size:46px;font-weight:700;text-align:center;margin:6px 0 0}
+  .score-max{text-align:center;color:var(--ink2);margin:0 0 14px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+  .stat{background:var(--surface2);border-radius:12px;padding:12px 6px;text-align:center}
+  .stat .n{font-size:25px;font-weight:700;line-height:1.15;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+  .stat .l{font-size:13.5px;color:var(--ink2)}
+  .stat.ok .n{color:var(--good)} .stat.no .n{color:var(--bad)}
+  .passline{text-align:center;font-weight:600;margin:4px 0 2px}
+  h3.note-h{font-family:"Noto Serif Bengali",serif;font-size:20px;margin:26px 0 10px}
+  .correct-line{margin-top:10px;font-size:15.5px;color:var(--good);font-weight:600}
+  .your-line{margin-top:2px;font-size:15.5px;color:var(--bad)}
+  footer{color:var(--ink2);font-size:13.5px;text-align:center;margin-top:34px;line-height:1.6}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>রাজশাহী বিশ্ববিদ্যালয় — A Unit প্রস্তুতি</h1>
+    <p class="sub">আগে শেখো, তারপর পরীক্ষা দাও। উত্তর না জানলে আন্দাজে দাগাবে না — সেটাই প্রথম নিয়ম।</p>
+    <div class="examline">
+      <span class="pill">পরীক্ষা: <b>20 ফেব্রুয়ারি 2027</b></span>
+      <span class="pill">মোট <b>80 MCQ · 100 নম্বর</b></span>
+      <span class="pill">সঠিক <b>+1.25</b> · ভুল <b>−0.25</b> · Skip <b>0</b></span>
+      <span class="pill">পাস নম্বর <b>40</b></span>
+    </div>
+  </header>
+
+  <nav class="modes" aria-label="মোড">
+    <button id="modeLearn" class="on" type="button">📖 শেখো (Learn)</button>
+    <button id="modeMock" type="button">📝 মক টেস্ট</button>
+  </nav>
+
+  <!-- ============ LEARN ============ -->
+  <section id="learnView">
+    <div class="subj-tabs" id="subjTabs"></div>
+    <div class="cat-tabs" id="catTabs" aria-label="শেখার অবস্থা অনুযায়ী ফিল্টার"></div>
+    <div class="prog-row">
+      <p class="prog-sum" id="progSum"></p>
+      <button class="reset-btn" id="resetProg" type="button">প্রগ্রেস রিসেট</button>
+    </div>
+    <div class="filters">
+      <select id="topicSel" aria-label="টপিক বেছে নাও"></select>
+      <input id="searchBox" type="search" placeholder="প্রশ্ন খুঁজো…" aria-label="প্রশ্ন খুঁজো" />
+    </div>
+    <div class="toggle-row">
+      <span>সব উত্তর একসাথে:</span>
+      <button id="showAllBtn" type="button">লুকানো আছে</button>
+    </div>
+    <p class="shownote" id="showNote"></p>
+    <div id="cards"><div class="loading-note"><div class="spinner"></div>প্রশ্ন লোড হচ্ছে…</div></div>
+  </section>
+
+  <!-- ============ MOCK ============ -->
+  <section id="mockView" hidden>
+    <!-- setup -->
+    <div class="panel" id="mockSetup">
+      <h2>মক টেস্ট সাজাও</h2>
+      <p>আসল পরীক্ষার মতো চাপ নিয়ে প্র্যাকটিস করো — প্রতি প্রশ্নের জন্য গড়ে 45 সেকেন্ড সময়।</p>
+      <div class="lbl">বিষয়</div>
+      <div class="chips" id="mockSubj">
+        <button type="button" data-v="bangla" class="on">বাংলা</button>
+        <button type="button" data-v="english">English</button>
+        <button type="button" data-v="gk">সাধারণ জ্ঞান</button>
+        <button type="button" data-v="mixed">Mixed (সব বিষয়)</button>
+      </div>
+      <div class="lbl">প্রশ্নের সংখ্যা</div>
+      <div class="chips" id="mockCount">
+        <button type="button" data-v="20" class="on">20টি</button>
+        <button type="button" data-v="40">40টি</button>
+        <button type="button" data-v="80">80টি</button>
+      </div>
+      <p class="shownote" id="mockAvail" style="margin-top:10px"></p>
+      <div class="rulebox">
+        <b>Skip-এর নিয়ম:</b> অন্তত 2টা option বাদ দিতে না পারলে উত্তর দিও না — Skip করো।
+        ভুল উত্তরে −0.25 কাটা যায়, কিন্তু Skip-এ 0। আন্দাজে দাগানোই নম্বর হারানোর সবচেয়ে বড় কারণ।
+      </div>
+      <button class="bigbtn" id="startBtn" type="button">টেস্ট শুরু করো →</button>
+    </div>
+
+    <!-- running -->
+    <div id="mockRun" hidden>
+      <div class="testhead">
+        <span class="qcount" id="qCount"></span>
+        <span class="timer" id="timer">00:00</span>
+      </div>
+      <div class="prog"><i id="progBar"></i></div>
+      <div class="card" id="testCard"></div>
+      <div class="testbtns">
+        <button class="nextbtn" id="nextBtn" type="button" disabled>উত্তর সিলেক্ট করো</button>
+        <button class="skipbtn" id="skipBtn" type="button">জানি না — Skip করো (0 নম্বর, কোনো কাটা নেই)</button>
+      </div>
+    </div>
+
+    <!-- result -->
+    <div id="mockResult" hidden>
+      <div class="panel">
+        <p style="text-align:center;color:var(--ink2);margin:0">তোমার স্কোর (RU নিয়মে)</p>
+        <div class="score-big" id="scoreBig">0</div>
+        <p class="score-max" id="scoreMax"></p>
+        <p class="passline" id="passLine"></p>
+        <div class="stats">
+          <div class="stat ok"><div class="n" id="stRight">0</div><div class="l">সঠিক (+1.25)</div></div>
+          <div class="stat no"><div class="n" id="stWrong">0</div><div class="l">ভুল (−0.25)</div></div>
+          <div class="stat"><div class="n" id="stSkip">0</div><div class="l">Skip (0)</div></div>
+        </div>
+        <p class="shownote" id="skipNote" style="text-align:center"></p>
+        <button class="bigbtn" id="againBtn" type="button">আরেকটা টেস্ট দাও</button>
+        <button class="btn" id="toLearnBtn" type="button" style="width:100%;margin-top:9px">শেখার পেজে ফিরে যাও</button>
+      </div>
+      <h3 class="note-h" id="noteH">📒 Error Notebook — যেগুলো ভুল হয়েছে</h3>
+      <div id="notebook"></div>
+    </div>
+  </section>
+
+  <footer>
+    প্রশ্ন: Satt Academy-র রাজশাহী বিশ্ববিদ্যালয় প্রশ্নব্যাংক থেকে সংগৃহীত (ফ্রি অংশ)।<br/>
+    English প্রশ্নের ব্যাখ্যায় শব্দের বাংলা অর্থ ও বাক্যের অনুবাদ দেওয়া আছে।
+  </footer>
+</div>
+
+<script>
+/* ---------------- QUESTION DATA — LAZY PER-SUBJECT CHUNKS ----------------
+   The bank no longer lives in this file. Each subject is split into small
+   files under assets/ (q-<subject>-<n>.js) that call __QLOAD as they arrive.
+   Only the selected subject is fetched: its first chunk renders at once and
+   the rest stream in behind it, so the initial download stays small no
+   matter how large the whole bank grows (30,000+ questions included). */
+var QMANIFEST = {"bangla":{"chunks":22,"total":10086},"english":{"chunks":41,"total":10143},"gk":{"chunks":22,"total":10128}};
+var DATA = {bangla:[], english:[], gk:[]};
+var qLoaded = {bangla:0, english:0, gk:0};
+var qPending = {}, qInflight = {}, qRetries = {};
+var qWaiters = {bangla:[], english:[], gk:[]};
+var qFullWaiters = {bangla:[], english:[], gk:[]};
+var entryCache = {};
+
+function __QLOAD(subj, idx, items){
+  qInflight[subj+':'+idx]=false;
+  if(idx < qLoaded[subj]) return;
+  if(idx > qLoaded[subj]){ qPending[subj+':'+idx]=items; pumpChunks(subj); return; }
+  drainChunks(subj, items);
+}
+function drainChunks(subj, first){
+  var items=first;
+  while(items){
+    DATA[subj]=DATA[subj].concat(items);
+    qLoaded[subj]++;
+    var k=subj+':'+qLoaded[subj];
+    items = qPending[k] || null;
+    if(items) delete qPending[k];
+  }
+  onChunksAppended(subj);
+}
+function requestChunk(subj, idx){
+  var k=subj+':'+idx;
+  if(qInflight[k] || qPending[k] || idx<qLoaded[subj]) return;
+  qInflight[k]=true;
+  var s=document.createElement('script');
+  s.src='assets/q-'+subj+'-'+idx+'.js';
+  s.onerror=function(){
+    qInflight[k]=false;
+    var r=(qRetries[k]||0)+1; qRetries[k]=r;
+    if(r<=3) setTimeout(function(){ pumpChunks(subj); }, 1500*r);
+  };
+  document.head.appendChild(s);
+}
+function pumpChunks(subj){
+  var total=QMANIFEST[subj].chunks, flying=0, k;
+  for(k in qInflight){ if(qInflight[k] && k.indexOf(subj+':')===0) flying++; }
+  for(var i=qLoaded[subj]; i<total && flying<3; i++){
+    if(!qPending[subj+':'+i] && !qInflight[subj+':'+i]){ requestChunk(subj, i); flying++; }
+  }
+}
+function ensureSubject(subj, cb){
+  if(qLoaded[subj]>0){ if(cb) cb(); return; }
+  if(cb) qWaiters[subj].push(cb);
+  pumpChunks(subj);
+}
+function ensureFull(subj, cb){
+  if(qLoaded[subj]>=QMANIFEST[subj].chunks){ if(cb) cb(); return; }
+  qFullWaiters[subj].push(cb);
+  pumpChunks(subj);
+}
+function onChunksAppended(subj){
+  var ws=qWaiters[subj]; qWaiters[subj]=[];
+  ws.forEach(function(cb){ cb(); });
+  if(qLoaded[subj]>=QMANIFEST[subj].chunks){
+    var fs=qFullWaiters[subj]; qFullWaiters[subj]=[];
+    fs.forEach(function(cb){ cb(); });
+  }
+  pumpChunks(subj);
+  if(subj!==learn.subj) return;
+  if(!learnRendered){ buildTopics(); renderLearn(); }
+  else extendLearnView();
+}
+function loadingHTML(){ return '<div class="loading-note"><div class="spinner"></div>প্রশ্ন লোড হচ্ছে…</div>'; }
+/* New chunks only ever append higher-index questions, so the entries already
+   on screen keep their order: refresh counts/topics and grow the list
+   without rebuilding the cards the user is looking at. */
+function extendLearnView(){
+  if(viewShown===0){ renderLearn(); return; }
+  buildTopics();
+  var pool=poolList();
+  renderCats(pool);
+  viewList=pool.filter(inView);
+  viewList.forEach(function(e){ e._idx=e.gi; });
+  document.getElementById('showNote').textContent=noteText(viewList.length);
+  updateMore();
+}
+var SUBJECTS = [
+  {id:'bangla',  name:'বাংলা'},
+  {id:'english', name:'English'},
+  {id:'gk',      name:'সাধারণ জ্ঞান'}
+];
+function bn(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function bnNum(n){ var v=Math.round(n*100)/100, neg=v<0, s=String(Math.abs(v)), p=s.split('.'); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (neg?'-':'')+p.join('.'); }
+function esc(s){ var d=document.createElement('div'); d.textContent = s==null?'':String(s); return d.innerHTML; }
+var LTRS = ['ক','খ','গ','ঘ'];
+
+/* ---------------- LEARN ---------------- */
+var learn = { subj:'bangla', topic:'', q:'', showAll:false, cat:'remaining', revealed:{}, picked:{}, explOpen:{} };
+
+/* ---------------- PROGRESS (localStorage) ---------------- */
+var LS_KEY='ru-study-progress-v1';
+var progress={};
+try{
+  var _raw=localStorage.getItem(LS_KEY);
+  if(_raw){ var _p=JSON.parse(_raw); if(_p && typeof _p==='object'){ for(var kk in _p){ if(_p[kk]==='mastered'||_p[kk]==='mistake') progress[kk]=_p[kk]; } } }
+}catch(e){}
+function saveProgress(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(progress)); }catch(e){} }
+var attempt={}; /* per-question first-tap / peek lock for the current filter view */
+function markPeek(key){
+  attempt[key]={peeked:true};
+  if(progress[key]!=='mastered'){ progress[key]='mistake'; saveProgress(); }
+}
+/* Answered-in-this-view cards: linger[key] = progress status BEFORE the answer
+   (card stays visible until it leaves the viewport); departed[key] = it has
+   scrolled out and moved to its saved category for the rest of this view. */
+var linger={}, departed={}, lingerAt={};
+var learnRendered=false;
+var BATCH=30;
+
+var subjTabs = document.getElementById('subjTabs');
+SUBJECTS.forEach(function(s){
+  var b = document.createElement('button');
+  b.type='button'; b.dataset.id=s.id;
+  b.innerHTML = esc(s.name)+' <span class="cnt">'+bn(QMANIFEST[s.id].total)+'টি</span>';
+  if(s.id===learn.subj) b.className='on';
+  b.addEventListener('click', function(){
+    learn.subj=s.id; learn.topic=''; learn.q=''; attempt={}; linger={}; departed={}; lingerAt={};
+    document.getElementById('searchBox').value='';
+    subjTabs.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x.dataset.id===s.id); });
+    buildTopics(); renderLearn();
+    ensureSubject(s.id, null); /* first chunk renders via onChunksAppended; the rest stream in */
+  });
+  subjTabs.appendChild(b);
+});
+
+var topicSel = document.getElementById('topicSel');
+function buildTopics(){
+  var counts={}, list=[];
+  DATA[learn.subj].forEach(function(x){ if(x.t){ if(!counts[x.t]){ counts[x.t]=0; list.push(x.t); } counts[x.t]++; } });
+  topicSel.innerHTML='';
+  var all=document.createElement('option'); all.value=''; all.textContent='সব টপিক ('+bn(list.length)+'টি)';
+  topicSel.appendChild(all);
+  list.forEach(function(t){
+    var o=document.createElement('option'); o.value=t; o.textContent=t+' ('+bn(counts[t])+')'; topicSel.appendChild(o);
+  });
+  topicSel.value = learn.topic;
+}
+topicSel.addEventListener('change', function(){ learn.topic=topicSel.value; attempt={}; linger={}; departed={}; lingerAt={}; renderLearn(); });
+document.getElementById('searchBox').addEventListener('input', function(e){ learn.q=e.target.value.trim(); attempt={}; linger={}; departed={}; lingerAt={}; renderLearn(); });
+
+var showAllBtn=document.getElementById('showAllBtn');
+showAllBtn.addEventListener('click', function(){
+  learn.showAll=!learn.showAll;
+  showAllBtn.textContent = learn.showAll ? 'দেখানো হচ্ছে' : 'লুকানো আছে';
+  showAllBtn.classList.toggle('on', learn.showAll);
+  renderLearn();
+});
+
+var resetBtn=document.getElementById('resetProg');
+var resetArmed=false, resetTimer=null;
+resetBtn.addEventListener('click', function(){
+  if(!resetArmed){
+    resetArmed=true; resetBtn.classList.add('armed'); resetBtn.textContent='সত্যিই সব প্রগ্রেস মুছবে? আবার চাপো';
+    clearTimeout(resetTimer);
+    resetTimer=setTimeout(function(){ resetArmed=false; resetBtn.classList.remove('armed'); resetBtn.textContent='প্রগ্রেস রিসেট'; }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer); resetArmed=false; resetBtn.classList.remove('armed'); resetBtn.textContent='প্রগ্রেস রিসেট';
+  progress={}; saveProgress();
+  attempt={}; learn.revealed={}; learn.picked={}; learn.explOpen={}; linger={}; departed={}; lingerAt={};
+  renderLearn();
+});
+
+function qkey(subj, gi){ return subj+':'+gi; }
+
+function poolList(){
+  var out=[];
+  DATA[learn.subj].forEach(function(x, gi){
+    if(learn.topic && x.t!==learn.topic) return;
+    if(learn.q && x.q.indexOf(learn.q)===-1 && (x.o||[]).join(' ').indexOf(learn.q)===-1) return;
+    var key=qkey(learn.subj, gi), e=entryCache[key];
+    if(!e){ e={item:x, gi:gi, key:key}; entryCache[key]=e; }
+    out.push(e);
+  });
+  return out;
+}
+function inCat(key){
+  if(learn.cat==='remaining') return progress[key]!=='mastered';
+  if(learn.cat==='mistakes') return progress[key]==='mistake';
+  if(learn.cat==='mastered') return progress[key]==='mastered';
+  return true;
+}
+function learnList(){ return poolList().filter(function(e){ return inCat(e.key); }); }
+
+var CATS=[
+  {id:'remaining', name:'বাকি আছে'},
+  {id:'mistakes', name:'ভুলের খাতা'},
+  {id:'mastered', name:'পারা গেছে'},
+  {id:'all', name:'সব প্রশ্ন'}
+];
+var catTabs=document.getElementById('catTabs');
+CATS.forEach(function(c){
+  var b=document.createElement('button');
+  b.type='button'; b.dataset.id=c.id;
+  b.addEventListener('click', function(){
+    if(learn.cat===c.id) return;
+    learn.cat=c.id; attempt={}; linger={}; departed={}; lingerAt={};
+    renderLearn();
+  });
+  catTabs.appendChild(b);
+});
+/* Count one question into {remaining, mistakes, mastered}: while its card is
+   still on screen (linger) it counts under its pre-answer status; once it has
+   departed it counts only under its saved category. */
+function effTally(key, c){
+  var es = (key in linger) ? linger[key] : progress[key];
+  if(es==='mastered'){ c.mastered++; return; }
+  if(departed[key] && progress[key]==='mistake'){ c.mistakes++; return; }
+  c.remaining++;
+  if(es==='mistake') c.mistakes++;
+}
+function renderCats(pool){
+  var counts={remaining:0, mistakes:0, mastered:0, all:pool.length};
+  pool.forEach(function(e){ effTally(e.key, counts); });
+  catTabs.querySelectorAll('button').forEach(function(b){
+    var c=null;
+    CATS.forEach(function(x){ if(x.id===b.dataset.id) c=x; });
+    b.innerHTML=esc(c.name)+' <span class="cnt">'+bn(counts[c.id])+'টি</span>';
+    b.classList.toggle('on', learn.cat===c.id);
+  });
+  var tot=QMANIFEST[learn.subj].total, sc={remaining:0, mistakes:0, mastered:0};
+  for(var gi2=0; gi2<tot; gi2++){ effTally(qkey(learn.subj, gi2), sc); }
+  document.getElementById('progSum').textContent=
+    'এই বিষয়ে পারা গেছে '+bn(sc.mastered)+'টি · ভুলের খাতায় '+bn(sc.mistakes)+'টি · বাকি '+bn(sc.remaining)+'টি (মোট '+bn(tot)+'টি)';
+}
+
+/* ---------------- BATCHED LEARN LIST + STAY-THEN-MOVE ----------------
+   Only BATCH cards are in the DOM at once; "আরও দেখো" / scrolling near the
+   bottom appends the next batch. A card answered in this view stays visible
+   (answer + explanation revealed, options locked, destination chip shown)
+   until it leaves the viewport, then it moves to its saved category. */
+var viewList=[], viewShown=0;
+/* Stay-then-move: an answered card moves to its saved category only once it
+   has genuinely been scrolled past and at least a second has passed since
+   the answer, so it can never vanish the moment it is tapped (re-rendering
+   the card can shift the page; that is not "leaving"). Two signals feed the
+   same settleCard — a rect scan for a normally scrolling window, and the
+   visibility observer below for shells that scroll an expanded frame. The
+   same mechanism serves every list, বাকি আছে and ভুলের খাতা alike. */
+var settleTick=false;
+function requestSettleScan(){
+  if(settleTick) return;
+  settleTick=true;
+  if(window.requestAnimationFrame) requestAnimationFrame(scanSettle);
+  else setTimeout(scanSettle, 60);
+}
+function scanSettle(){
+  settleTick=false;
+  var vh=window.innerHeight || 0;
+  document.getElementById('cards').querySelectorAll('.card').forEach(function(card){
+    var r=card.getBoundingClientRect();
+    if(r.bottom>0 && r.top<vh) card._seen=true;
+    var key=card._lkey;
+    if(!key || !(key in linger) || !card._seen) return;
+    if(Date.now()-(lingerAt[key]||0)<1000) return;
+    if(r.bottom<=0) settleCard(card);
+  });
+}
+/* The observer is the primary "scrolled past" signal because it tracks real
+   visibility even when the hosting shell scrolls an expanded frame (where
+   this window's own scroll position and rects never change). An exit is
+   never acted on immediately: after a grace period it is confirmed with a
+   fresh observation, and only a card still out of view settles — so the
+   layout shift of the answer itself can never make a card vanish on tap. */
+var leaveIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    var card=en.target;
+    if(en.isIntersecting){
+      card._seen=true; card._confirming=false;
+      if(card._exitTimer){ clearTimeout(card._exitTimer); card._exitTimer=null; }
+    } else if(card._confirming){
+      card._confirming=false;
+      settleCard(card);
+    } else if(card._lkey && (card._lkey in linger) && card._seen){
+      scheduleConfirm(card);
+    }
+  });
+}, {threshold:0}) : null;
+function scheduleConfirm(card){
+  if(card._exitTimer) return;
+  var wait=Math.max(700, 1100-(Date.now()-(lingerAt[card._lkey]||0)));
+  card._exitTimer=setTimeout(function(){
+    card._exitTimer=null;
+    var key=card._lkey;
+    if(!key || !(key in linger) || !card.parentNode) return;
+    if(!leaveIO){ settleCard(card); return; }
+    card._confirming=true;
+    leaveIO.unobserve(card);
+    leaveIO.observe(card);
+  }, wait);
+}
+window.addEventListener('scroll', requestSettleScan, {passive:true});
+window.addEventListener('resize', requestSettleScan);
+var moreIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if(en.isIntersecting) appendBatch(); });
+}, {rootMargin:'500px'}) : null;
+
+function inView(e){
+  if(departed[e.key]) return false;
+  return inCat(e.key) || (e.key in linger);
+}
+function noteText(n){
+  var s = bn(n)+'টি প্রশ্ন দেখাচ্ছে। প্রথম ট্যাপটাই গণনা হয় — না দেখে ঠিক দিলে "পারা গেছে", ভুল দিলে বা আগে উত্তর/ব্যাখ্যা দেখলে প্রশ্নটা "ভুলের খাতা"-য় যাবে। উত্তর দেওয়া প্রশ্নটা স্ক্রল করে পেরিয়ে গেলেই নিজের খাতায় সরে যাবে।';
+  if(qLoaded[learn.subj]<QMANIFEST[learn.subj].chunks) s += ' (এই বিষয়ের বাকি প্রশ্ন ব্যাকগ্রাউন্ডে লোড হচ্ছে — '+bn(DATA[learn.subj].length)+'/'+bn(QMANIFEST[learn.subj].total)+')';
+  return s;
+}
+function syncCounts(){
+  renderCats(poolList());
+  document.getElementById('showNote').textContent = noteText(viewList.length);
+}
+
+function startLinger(card, prev){
+  var key=card._e.key;
+  if(learn.cat!=='remaining' && learn.cat!=='mistakes') return;
+  var dest = progress[key]==='mastered' ? 'mastered' : 'mistakes';
+  if(dest===learn.cat) return;
+  if(!(key in linger)){ linger[key]=prev; lingerAt[key]=Date.now(); }
+  card._lkey=key;
+  card._seen=true; /* the user is looking at it — they just answered it */
+  if(leaveIO) leaveIO.observe(card);
+}
+function settleCard(card){
+  var key=card._lkey;
+  if(!key || !(key in linger)) return;
+  delete linger[key]; delete lingerAt[key]; departed[key]=true;
+  if(card._exitTimer){ clearTimeout(card._exitTimer); card._exitTimer=null; }
+  card._confirming=false;
+  if(leaveIO) leaveIO.unobserve(card);
+  var ix=viewList.indexOf(card._e);
+  if(ix>=0){ viewList.splice(ix,1); if(ix<viewShown) viewShown--; }
+  if(card.parentNode) card.parentNode.removeChild(card);
+  renumberCards(); updateMore(); syncCounts();
+}
+function renumberCards(){
+  /* Permanent numbering: label is the question's 1-based position in the
+     full subject bank (gi+1, same index as the progress key subj:gi), so it
+     never changes when cards leave the view or filters change. */
+  document.getElementById('cards').querySelectorAll('.card').forEach(function(c){
+    if(c._e) c._e._idx=c._e.gi;
+    var q=c.querySelector('.tag.qno');
+    if(q && c._e) q.textContent='প্রশ্ন '+bn(c._e.gi+1);
+  });
+}
+
+function cardHTML(e){
+  var item=e.item, key=e.key;
+  var st=progress[key];
+  var revealed = learn.showAll || !!learn.revealed[key];
+  var meta='<div class="meta"><span class="tag qno">প্রশ্ন '+bn(e.gi+1)+'</span>';
+  /* Topic tag hidden until the answer is revealed: for many questions the
+     topic IS the answer (e.g. an author's name), so showing it up front
+     gives the answer away. */
+  if(item.t && revealed) meta+='<span class="tag">'+esc(item.t)+'</span>';
+  if(item.y) meta+='<span class="tag">'+(item.y===2026?'সাম্প্রতিক সেট':'সাল '+item.y)+'</span>';
+  if(key in linger) meta+='<span class="tag '+(st==='mastered'?'mastered':'mistake')+'">'+(st==='mastered'?'✓ পারা গেছে':'✗ ভুলের খাতা')+'</span>';
+  else if(st==='mastered') meta+='<span class="tag mastered">✓ পারা গেছে</span>';
+  else if(st==='mistake') meta+='<span class="tag mistake">✗ ভুল হয়েছে</span>';
+  meta+='</div>';
+  var lock = revealed && !!attempt[key];
+  var opts=item.o.map(function(o,i){
+    var cls='opt';
+    if(learn.picked[key]===i && !revealed) cls+=' picked';
+    if(revealed && i===item.a) cls+=' right';
+    if(revealed && learn.picked[key]===i && i!==item.a) cls+=' wrongpick';
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(lock?' disabled':'')+'><span class="ltr">'+LTRS[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var html = meta + '<p class="qtext">'+esc(item.q)+'</p><div class="opts">'+opts+'</div>';
+  if(revealed){
+    if(attempt[key] && attempt[key].peeked){
+      html += '<p class="verdict warn">আগে উত্তর/ব্যাখ্যা দেখে নিয়েছো — তাই এই প্রশ্নটা ভুলের খাতায় গেল। না দেখে প্রথম ট্যাপে ঠিক দিলেই কেবল "পারা গেছে" হবে।</p>';
+      if(learn.picked[key]==null) html += '<p class="verdict ok">সঠিক উত্তর: '+LTRS[item.a]+') '+esc(item.o[item.a])+'</p>';
+    } else if(learn.picked[key]!=null){
+      html += learn.picked[key]===item.a
+        ? '<p class="verdict ok">✓ ঠিক ধরেছো!'+(st==='mastered'?' — পারা গেছে ✓':'')+'</p>'
+        : '<p class="verdict no">✗ তোমার উত্তর ভুল — সঠিক উত্তর: '+LTRS[item.a]+') '+esc(item.o[item.a])+' · এই প্রশ্নটা ভুলের খাতায় গেল।</p>';
+    } else {
+      html += '<p class="verdict ok">সঠিক উত্তর: '+LTRS[item.a]+') '+esc(item.o[item.a])+'</p>';
+    }
+    if(item.e) html += '<div class="expl"><div class="eh">ব্যাখ্যা — কেন এই উত্তর?</div>'+esc(item.e)+'</div>';
+  }
+  html += '<div class="card-btns">';
+  if(!revealed) html += '<button type="button" class="btn primary" data-act="reveal">উত্তর দেখো</button>';
+  if(item.e && !revealed) html += '<button type="button" class="btn ghost" data-act="expl">'+(learn.explOpen[key]?'ব্যাখ্যা লুকাও':'ব্যাখ্যা (বাংলায়)')+'</button>';
+  html += '</div>';
+  if(item.e && learn.explOpen[key] && !revealed) html += '<div class="expl"><div class="eh">ব্যাখ্যা</div>'+esc(item.e)+'</div>';
+  return html;
+}
+function fillCard(card){
+  var e=card._e, key=e.key, item=e.item;
+  card.innerHTML=cardHTML(e);
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){ onOptTap(card, +btn.dataset.i); });
+  });
+  var rb=card.querySelector('[data-act="reveal"]');
+  if(rb) rb.addEventListener('click', function(){ onReveal(card); });
+  var eb=card.querySelector('[data-act="expl"]');
+  if(eb) eb.addEventListener('click', function(){ onExpl(card); });
+}
+function buildCard(e){
+  var card=document.createElement('article'); card.className='card';
+  card._e=e;
+  fillCard(card);
+  if(e.key in linger){ card._lkey=e.key; card._seen=true; if(leaveIO) leaveIO.observe(card); }
+  return card;
+}
+function onOptTap(card, i){
+  var e=card._e, key=e.key, item=e.item;
+  if(attempt[key]) return; /* first tap already counted for this attempt */
+  if(learn.showAll){
+    if(progress[key]==='mastered'){ attempt[key]={tapped:true}; learn.picked[key]=i; }
+    else { var prev0=progress[key]; markPeek(key); startLinger(card, prev0); }
+    fillCard(card); syncCounts(); return;
+  }
+  var prev=progress[key];
+  attempt[key]={tapped:true};
+  learn.picked[key]=i;
+  learn.revealed[key]=true;
+  if(prev!=='mastered'){
+    progress[key] = (i===item.a) ? 'mastered' : 'mistake';
+    saveProgress();
+    startLinger(card, prev);
+  }
+  fillCard(card); syncCounts();
+}
+function onReveal(card){
+  var key=card._e.key;
+  if(!attempt[key] && progress[key]!=='mastered'){ var prev=progress[key]; markPeek(key); startLinger(card, prev); }
+  learn.revealed[key]=true; fillCard(card); syncCounts();
+}
+function onExpl(card){
+  var key=card._e.key;
+  var opening=!learn.explOpen[key];
+  learn.explOpen[key]=opening;
+  if(opening && !attempt[key] && progress[key]!=='mastered'){ var prev=progress[key]; markPeek(key); startLinger(card, prev); }
+  fillCard(card); syncCounts();
+}
+
+function appendBatch(){
+  var box=document.getElementById('cards');
+  var end=Math.min(viewShown+BATCH, viewList.length);
+  if(end<=viewShown){ updateMore(); return; }
+  var frag=document.createDocumentFragment();
+  for(var i=viewShown;i<end;i++) frag.appendChild(buildCard(viewList[i]));
+  viewShown=end;
+  var mw=document.getElementById('moreWrap');
+  if(mw) box.insertBefore(frag, mw); else box.appendChild(frag);
+  updateMore();
+}
+function updateMore(){
+  var box=document.getElementById('cards');
+  var mw=document.getElementById('moreWrap');
+  var left=viewList.length-viewShown;
+  if(left<=0){ if(mw && mw.parentNode) mw.parentNode.removeChild(mw); if(moreIO) moreIO.disconnect(); return; }
+  if(!mw){
+    mw=document.createElement('div'); mw.id='moreWrap'; mw.className='more-wrap';
+    mw.innerHTML='<button type="button" class="btn primary more-btn">আরও দেখো</button><div class="more-sentinel"></div>';
+    mw.querySelector('.more-btn').addEventListener('click', function(){ appendBatch(); });
+    box.appendChild(mw);
+    if(moreIO) moreIO.observe(mw.querySelector('.more-sentinel'));
+  }
+  mw.querySelector('.more-btn').textContent='আরও দেখো (আরও '+bn(left)+'টি)';
+}
+
+function renderLearn(){
+  var pool = poolList();
+  renderCats(pool);
+  if(qLoaded[learn.subj]===0){
+    learnRendered=false;
+    viewList=[]; viewShown=0;
+    document.getElementById('cards').innerHTML=loadingHTML();
+    document.getElementById('showNote').textContent='প্রশ্ন লোড হচ্ছে…';
+    if(leaveIO) leaveIO.disconnect();
+    if(moreIO) moreIO.disconnect();
+    return;
+  }
+  learnRendered=true;
+  viewList = pool.filter(inView);
+  viewList.forEach(function(e){ e._idx=e.gi; });
+  document.getElementById('showNote').textContent = noteText(viewList.length);
+  var box=document.getElementById('cards'); box.innerHTML='';
+  if(leaveIO) leaveIO.disconnect();
+  if(moreIO) moreIO.disconnect();
+  viewShown=0;
+  if(!viewList.length){
+    var msg='এই ফিল্টারে কোনো প্রশ্ন পাওয়া যায়নি। টপিক বা খোঁজ বদলে দেখো।';
+    if(learn.cat==='mistakes') msg='ভুলের খাতা খালি — এই ফিল্টারে কোনো ভুল প্রশ্ন নেই। দারুণ! 🎉';
+    else if(learn.cat==='mastered') msg='এই ফিল্টারে এখনো কোনো প্রশ্ন পারা যায়নি। "বাকি আছে" থেকে না দেখে প্রথম ট্যাপে ঠিক উত্তর দিলেই প্রশ্ন এখানে আসবে।';
+    else if(learn.cat==='remaining') msg='বাকি আর কিছু নেই — এই ফিল্টারের সব প্রশ্ন পারা গেছে! 🎉';
+    box.innerHTML='<div class="empty">'+msg+'</div>';
+    return;
+  }
+  appendBatch();
+}
+/* re-render only option highlight after a pick (keeps scroll position) */
+function renderLearnSoft(){ renderLearnKeepScroll(); }
+function renderLearnKeepScroll(){
+  var y=window.scrollY; renderLearn(); window.scrollTo(0,y);
+}
+
+/* ---------------- MODE SWITCH ---------------- */
+var learnView=document.getElementById('learnView'), mockView=document.getElementById('mockView');
+var modeLearn=document.getElementById('modeLearn'), modeMock=document.getElementById('modeMock');
+function setMode(m){
+  var isLearn = m==='learn';
+  learnView.hidden=!isLearn; mockView.hidden=isLearn;
+  modeLearn.classList.toggle('on', isLearn); modeMock.classList.toggle('on', !isLearn);
+  if(isLearn) renderLearn();
+  window.scrollTo(0,0);
+}
+modeLearn.addEventListener('click', function(){ setMode('learn'); });
+modeMock.addEventListener('click', function(){ setMode('mock'); });
+
+/* ---------------- MOCK ---------------- */
+var mock = { subj:'bangla', count:20, qs:[], idx:0, answers:[], picked:null, timer:null, left:0, done:false };
+
+function chipWire(id, cb){
+  var box=document.getElementById(id);
+  box.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      box.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); cb(b.dataset.v); updateAvail();
+    });
+  });
+}
+chipWire('mockSubj', function(v){ mock.subj=v; });
+chipWire('mockCount', function(v){ mock.count=+v; });
+
+function poolFor(){
+  if(mock.subj==='mixed'){
+    var all=[]; SUBJECTS.forEach(function(s){ DATA[s.id].forEach(function(q){ all.push({q:q, subj:s.id}); }); });
+    return all;
+  }
+  return DATA[mock.subj].map(function(q){ return {q:q, subj:mock.subj}; });
+}
+function availCount(){
+  if(mock.subj==='mixed'){
+    var t=0; SUBJECTS.forEach(function(s){ t+=QMANIFEST[s.id].total; }); return t;
+  }
+  return QMANIFEST[mock.subj].total;
+}
+function updateAvail(){
+  var n=availCount();
+  var take=Math.min(mock.count, n);
+  document.getElementById('mockAvail').textContent =
+    'এই বিষয়ে মোট '+bn(n)+'টি প্রশ্ন আছে — টেস্টে আসবে '+bn(take)+'টি, সময় '+bn(Math.ceil(take*45/60))+' মিনিট।';
+  document.getElementById('startBtn').disabled = n===0;
+}
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+var setupEl=document.getElementById('mockSetup'), runEl=document.getElementById('mockRun'), resEl=document.getElementById('mockResult');
+document.getElementById('startBtn').addEventListener('click', function(){
+  var btn=this;
+  var need = mock.subj==='mixed' ? ['bangla','english','gk'] : [mock.subj];
+  var pending = need.filter(function(s){ return qLoaded[s]<QMANIFEST[s].chunks; });
+  if(pending.length){
+    btn.disabled=true;
+    var old=btn.textContent;
+    btn.textContent='প্রশ্ন লোড হচ্ছে…';
+    var left=pending.length;
+    pending.forEach(function(s){
+      ensureFull(s, function(){
+        if(--left===0){ btn.disabled=false; btn.textContent=old; beginTest(); }
+      });
+    });
+    return;
+  }
+  beginTest();
+});
+function beginTest(){
+  var pool=shuffle(poolFor().slice());
+  mock.qs=pool.slice(0, Math.min(mock.count, pool.length));
+  mock.idx=0; mock.answers=mock.qs.map(function(){ return null; });
+  mock.picked=null; mock.done=false;
+  mock.left=mock.qs.length*45;
+  setupEl.hidden=true; resEl.hidden=true; runEl.hidden=false;
+  startTimer(); showQuestion(); window.scrollTo(0,0);
+}
+
+function startTimer(){
+  clearInterval(mock.timer); tickTimer();
+  mock.timer=setInterval(function(){
+    mock.left--; tickTimer();
+    if(mock.left<=0){ finishTest(); }
+  },1000);
+}
+function tickTimer(){
+  var t=document.getElementById('timer');
+  var m=Math.floor(Math.max(mock.left,0)/60), s=Math.max(mock.left,0)%60;
+  t.textContent=bn(m)+':'+(s<10?'0':'')+bn(s);
+  t.classList.toggle('low', mock.left<=60);
+}
+
+function showQuestion(){
+  var cur=mock.qs[mock.idx]; if(!cur) return;
+  var item=cur.q;
+  document.getElementById('qCount').textContent='প্রশ্ন '+bn(mock.idx+1)+' / '+bn(mock.qs.length);
+  document.getElementById('progBar').style.width=((mock.idx)/mock.qs.length*100)+'%';
+  var subjName = SUBJECTS.filter(function(s){return s.id===cur.subj;})[0].name;
+  var meta='<div class="meta"><span class="tag qno">'+esc(subjName)+'</span>';
+  /* No topic tag during the test: it can give the answer away. */
+  if(item.y) meta+='<span class="tag">'+(item.y===2026?'সাম্প্রতিক সেট':'সাল '+item.y)+'</span>';
+  meta+='</div>';
+  var opts=item.o.map(function(o,i){
+    return '<button type="button" class="opt" data-i="'+i+'"><span class="ltr">'+LTRS[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var card=document.getElementById('testCard');
+  card.innerHTML=meta+'<p class="qtext">'+esc(item.q)+'</p><div class="opts">'+opts+'</div>';
+  mock.picked=null;
+  var nb=document.getElementById('nextBtn');
+  nb.disabled=true; nb.textContent='উত্তর সিলেক্ট করো';
+  card.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      mock.picked=+btn.dataset.i;
+      card.querySelectorAll('.opt').forEach(function(x){ x.classList.toggle('picked', +x.dataset.i===mock.picked); });
+      nb.disabled=false;
+      nb.textContent = mock.idx===mock.qs.length-1 ? 'উত্তর দিয়ে শেষ করো ✓' : 'পরের প্রশ্ন →';
+    });
+  });
+}
+document.getElementById('nextBtn').addEventListener('click', function(){
+  if(mock.picked==null) return;
+  mock.answers[mock.idx]=mock.picked; advance();
+});
+document.getElementById('skipBtn').addEventListener('click', function(){
+  mock.answers[mock.idx]=null; advance();
+});
+function advance(){
+  if(mock.idx>=mock.qs.length-1){ finishTest(); return; }
+  mock.idx++; showQuestion();
+}
+
+function finishTest(){
+  if(mock.done) return; mock.done=true;
+  clearInterval(mock.timer);
+  runEl.hidden=true; resEl.hidden=false;
+  var right=0, wrong=0, skip=0, wrongItems=[];
+  mock.qs.forEach(function(cur,i){
+    var a=mock.answers[i];
+    if(a===null || a===undefined){ skip++; }
+    else if(a===cur.q.a){ right++; }
+    else { wrong++; wrongItems.push({cur:cur, your:a}); }
+  });
+  mock.qs.forEach(function(cur,i){
+    var a=mock.answers[i];
+    if(a!==null && a!==undefined && a!==cur.q.a){
+      var gi=DATA[cur.subj].indexOf(cur.q);
+      if(gi>=0) progress[cur.subj+':'+gi]='mistake';
+    }
+  });
+  saveProgress();
+  var score=right*1.25 - wrong*0.25;
+  var max=mock.qs.length*1.25;
+  document.getElementById('scoreBig').textContent=bnNum(score);
+  document.getElementById('scoreMax').textContent='সর্বোচ্চ সম্ভাব্য '+bnNum(max)+' নম্বর ('+bn(mock.qs.length)+'টি প্রশ্ন × 1.25)';
+  var scaled = mock.qs.length ? score/max*100 : 0;
+  document.getElementById('passLine').textContent =
+    scaled>=40 ? 'এই হারে আসল পরীক্ষায় (100-তে) ≈ '+bnNum(Math.max(scaled,0))+' — পাস সীমা 40 পার হতে পারতে। চালিয়ে যাও!' :
+                 'এই হারে আসল পরীক্ষায় (100-তে) ≈ '+bnNum(Math.max(scaled,0))+' — পাস সীমা 40-এর নিচে। Error Notebook-টা পড়ে আবার শেখার পেজে যাও।';
+  document.getElementById('stRight').textContent=bn(right);
+  document.getElementById('stWrong').textContent=bn(wrong);
+  document.getElementById('stSkip').textContent=bn(skip);
+  document.getElementById('skipNote').textContent = wrong>0
+    ? 'ভুল '+bn(wrong)+'টায় কেটেছে মাত্র '+bnNum(wrong*0.25)+' নম্বর। যেগুলো Skip করেছো, সেগুলো আন্দাজে দাগালে আরও কাটতে পারতো — Skip করাটাই বুদ্ধিমানের কাজ।'
+    : 'একটাও ভুল নেই — দারুণ! Skip করা প্রশ্নগুলো শেখার পেজে দেখে নাও।';
+
+  var nb=document.getElementById('notebook'); nb.innerHTML='';
+  document.getElementById('noteH').textContent = wrongItems.length
+    ? '📒 Error Notebook — ভুল হওয়া '+bn(wrongItems.length)+'টি প্রশ্ন'
+    : '📒 Error Notebook — এবার কোনো ভুল নেই 🎉';
+  wrongItems.forEach(function(w, i){
+    var item=w.cur.q;
+    var subjName = SUBJECTS.filter(function(s){return s.id===w.cur.subj;})[0].name;
+    var card=document.createElement('article'); card.className='card';
+    var html='<div class="meta"><span class="tag qno">'+esc(subjName)+'</span>';
+    if(item.t) html+='<span class="tag">'+esc(item.t)+'</span>';
+    html+='</div><p class="qtext">'+esc(item.q)+'</p><div class="opts">';
+    html+=item.o.map(function(o,oi){
+      var cls='opt'; if(oi===item.a) cls+=' right'; if(oi===w.your) cls+=' wrongpick';
+      return '<div class="'+cls+'"><span class="ltr">'+LTRS[oi]+'</span><span>'+esc(o)+'</span></div>';
+    }).join('');
+    html+='</div><p class="your-line">তোমার উত্তর: '+LTRS[w.your]+') '+esc(item.o[w.your])+'</p>';
+    html+='<p class="correct-line">সঠিক উত্তর: '+LTRS[item.a]+') '+esc(item.o[item.a])+'</p>';
+    if(item.e) html+='<div class="expl"><div class="eh">ব্যাখ্যা</div>'+esc(item.e)+'</div>';
+    card.innerHTML=html;
+    nb.appendChild(card);
+  });
+  window.scrollTo(0,0);
+}
+document.getElementById('againBtn').addEventListener('click', function(){
+  resEl.hidden=true; setupEl.hidden=false; window.scrollTo(0,0);
+});
+document.getElementById('toLearnBtn').addEventListener('click', function(){ setMode('learn'); });
+
+buildTopics(); renderCats(poolList()); updateAvail();
+document.getElementById('showNote').textContent='প্রশ্ন লোড হচ্ছে…';
+ensureSubject(learn.subj, null); /* first chunk renders the list; the rest of this subject streams in behind it */
+</script>
+</body>
+</html>
